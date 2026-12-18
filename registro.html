@@ -155,7 +155,7 @@
 
   <!-- Precio -->
   <div class="precio-badge">
-    <div><span style="font-size:1.1rem;color:var(--muted);text-decoration:line-through;margin-right:6px;">69,99€</span><span class="precio-num">49,99€</span></div>
+    <div><span class="precio-num">49,99€</span></div>
     <div class="precio-info">
       <strong>por mes · sin permanencia</strong>
       Cancela cuando quieras · Activo en 10 minutos
@@ -163,7 +163,7 @@
   </div>
 
   <div style="text-align:center;margin-bottom:2rem;background:rgba(76,175,130,0.1);border:1px solid rgba(76,175,130,0.3);border-radius:8px;padding:10px 16px;font-size:0.88rem;color:#4caf82;font-weight:600;">
-    🎉 Oferta de lanzamiento — Los 2 primeros meses son gratis con el código <strong>BIENVENIDA2M</strong>
+    🎁 1 mes gratis con tu primera suscripción. En el pago con tarjeta, escribe el código <strong>RESERVIA1MES</strong>
   </div>
 
   <!-- Features -->
@@ -240,18 +240,8 @@
     </div>
   </div>
 
-  <div class="card" style="margin-bottom:1rem;">
-    <div class="card-title">Código promocional (opcional)</div>
-    <div style="display:flex;gap:8px;align-items:center;margin-top:0.5rem;">
-      <input type="text" id="cupon" placeholder="Ej: BIENVENIDA2M" style="text-transform:uppercase;flex:1;">
-      <button onclick="aplicarCupon()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:10px 16px;color:var(--muted);font-size:0.85rem;cursor:pointer;font-family:var(--font);white-space:nowrap;">Aplicar</button>
-    </div>
-    <div id="cupon-ok" style="display:none;color:#4caf82;font-size:0.82rem;margin-top:6px;">✓ Código aplicado — 2 meses gratis</div>
-    <div id="cupon-error" style="display:none;color:#e05c5c;font-size:0.82rem;margin-top:6px;">Código no válido</div>
-  </div>
-
   <button class="btn-submit" id="btn-submit" onclick="iniciarPago()">
-    Empezar — 49,99€/mes
+    Continuar al pago — 49,99€/mes
   </button>
 
   <p class="legal">
@@ -274,27 +264,6 @@ const STRIPE_PRICE_ID = 'price_1TFG6nIXXcxLuQ8ImpLVq0xY';
 const STRIPE_PUBLISHABLE_KEY = 'pk_live_51TEXFUIXXcxLuQ8IBFCv82SrKj377xAoIQjq4Rdcz3vfRIE6XJ5El1zaCiOm3Q8w3r5yVQwix0kpb8UwZx0RNDSV00qXupvU1M';
 
 let senalActiva = false;
-let cuponAplicado = '';
-
-function aplicarCupon() {
-  const codigo = document.getElementById('cupon').value.trim().toUpperCase();
-  const ok = document.getElementById('cupon-ok');
-  const err = document.getElementById('cupon-error');
-  if (codigo === 'BIENVENIDA2M') {
-    cuponAplicado = codigo;
-    ok.style.display = 'block';
-    err.style.display = 'none';
-    document.getElementById('btn-submit').textContent = 'Empezar — 2 meses gratis';
-  } else if (codigo === '') {
-    cuponAplicado = '';
-    ok.style.display = 'none';
-    err.style.display = 'none';
-  } else {
-    cuponAplicado = '';
-    ok.style.display = 'none';
-    err.style.display = 'block';
-  }
-}
 
 // Init servicios por defecto
 function addServicio(nombre = '', inicio = '', fin = '') {
@@ -368,7 +337,7 @@ async function iniciarPago() {
         servicios_json: JSON.stringify(servicios),
         cobrar_senal: String(senalActiva),
         importe_senal: senalActiva ? document.getElementById('senal-importe').value : '0',
-        cupon: cuponAplicado,
+        cupon: '',
       })
     });
 
